@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=a49011a3-7fc9-4658-adc8-bc0addae3be5
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>qesee | Çanta shkolle, çanta dore, clutch dhe kuleta</title>
+  <meta name="description" content="qesee: çanta shpine për shkollë dhe për fëmijë, çanta sportive, çanta dore, clutch elegante me kristale dhe kuleta. Çmime nga 6 € deri 30 €. Rr. Muhamet Çami, Muharrem Fejzë · 045 922 561.">
+  <meta name="keywords" content="qesee, çanta, çanta shkolle, çanta shpine, çanta dore, clutch, çanta elegante, kuleta, çanta për fëmijë">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://qesee.netlify.app/">
+  <meta name="theme-color" content="#9c5a2e">
+
+  <!-- Si duket linku kur ndahet në Facebook, WhatsApp, Instagram -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="qesee">
+  <meta property="og:locale" content="sq_AL">
+  <meta property="og:title" content="qesee | Çanta për çdo ditë dhe çdo rast">
+  <meta property="og:description" content="Çanta shkolle, çanta dore, clutch me kristale dhe kuleta. Nga 6 € deri 30 €. Porosi: 045 922 561.">
+  <meta property="og:url" content="https://qesee.netlify.app/">
+  <meta property="og:image" content="https://qesee.netlify.app/img/p27.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Të dhënat e dyqanit për Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "qesee",
+    "description": "Çanta shkolle, çanta shpine, çanta dore, clutch elegante dhe kuleta.",
+    "url": "https://qesee.netlify.app/",
+    "image": "https://qesee.netlify.app/img/p27.jpg",
+    "telephone": "+383 45 922 561",
+    "priceRange": "6 € - 30 €",
+    "currenciesAccepted": "EUR",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rr. Muhamet Çami, Muharrem Fejzë",
+      "addressCountry": "XK"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#" class="logo" aria-label="qesee, kreu">
+        <span class="hex" aria-hidden="true"></span>qesee
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#kategorite">Kategoritë</a>
+        <a href="#koleksioni">Koleksioni</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <a class="nav-call" href="tel:+38345922561">045 922 561</a>
+      <button class="burger" id="burger" aria-label="Hap menunë" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Çanta për çdo ditë dhe çdo rast</p>
+          <h1>Gjej çantën tënde<br>në <em>pak sekonda</em>.</h1>
+          <p class="lead">Shkruaj çfarë po kërkon, dhe asistenti i qesee të tregon çantat që të përshtaten: sipas llojit, ngjyrës dhe çmimit.</p>
+
+          <form class="ask" id="askForm" autocomplete="off">
+            <span class="ask-icon" aria-hidden="true">✦</span>
+            <label for="askInput" class="sr-only">Çfarë çante po kërkon?</label>
+            <input id="askInput" type="text" placeholder="p.sh. çantë shkolle deri 15 €">
+            <button type="submit">Kërko</button>
+          </form>
+          <div class="ask-chips" aria-label="Shembuj">
+            <button type="button" data-q="Çantë shkolle deri 15 €">Shkollë deri 15 €</button>
+            <button type="button" data-q="Diçka elegante për dasmë">Për dasmë</button>
+            <button type="button" data-q="Çantë e zezë dore">E zezë dore</button>
+            <button type="button" data-q="Kuletë e lirë">Kuletë e lirë</button>
+          </div>
+
+          <dl class="hero-facts">
+            <div><dt id="factCount">0</dt><dd>modele</dd></div>
+            <div><dt>6 € – 30 €</dt><dd>çmimet</dd></div>
+            <div><dt>045 922 561</dt><dd>porosi me telefon</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-show">
+          <div class="slides" id="slides"></div>
+          <button class="slide-tag" id="slideTag" type="button">
+            <span class="tag-cat" id="tagCat"></span>
+            <span class="tag-name" id="tagName"></span>
+            <strong class="tag-price" id="tagPrice"></strong>
+          </button>
+          <div class="dots" id="dots" role="tablist" aria-label="Fotot kryesore"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section id="kategorite" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Kategoritë</h2>
+          <p>Zgjidh llojin e çantës që po kërkon.</p>
+        </div>
+        <div class="cats" id="cats"></div>
+      </div>
+    </section>
+
+    <!-- CATALOG -->
+    <section id="koleksioni" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Koleksioni</h2>
+          <p id="resultInfo">Të gjitha modelet</p>
+        </div>
+        <div class="toolbar">
+          <div class="chips" id="chips" role="tablist" aria-label="Filtro sipas kategorisë"></div>
+          <label class="sort">
+            <span>Rendit</span>
+            <select id="sort">
+              <option value="default">Të rejat</option>
+              <option value="asc">Çmimi: nga më i ulëti</option>
+              <option value="desc">Çmimi: nga më i larti</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <!-- HOW TO ORDER -->
+    <section class="section">
+      <div class="wrap order">
+        <h2>Si të porosisësh</h2>
+        <ol class="steps">
+          <li><strong>Zgjidh çantën</strong><span>Shfleto koleksionin dhe shiko ngjyrat në foto.</span></li>
+          <li><strong>Na thirr</strong><span>Na trego modelin dhe ngjyrën në 045 922 561.</span></li>
+          <li><strong>Merre</strong><span>Eja në dyqan ose merr vesh me ne për dërgesën.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="kontakt" class="section">
+      <div class="wrap contact">
+        <div>
+          <h2>Na gjeni</h2>
+          <p class="contact-lead">Eja në dyqan dhe prek çantat me dorë, ose na thirr dhe ta rezervojmë ngjyrën që do.</p>
+        </div>
+        <div class="contact-cards">
+          <a class="ccard" href="tel:+38345922561">
+            <span class="ccard-label">Telefoni</span>
+            <span class="ccard-value">045 922 561</span>
+            <span class="ccard-hint">Kliko për të thirrur</span>
+          </a>
+          <a class="ccard" href="https://www.google.com/maps/search/?api=1&query=Rruga+Muhamet+%C3%87ami" target="_blank" rel="noopener">
+            <span class="ccard-label">Lokacioni</span>
+            <span class="ccard-value">Rr. Muhamet Çami</span>
+            <span class="ccard-hint">Muharrem Fejzë · Hape në hartë</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="logo small"><span class="hex" aria-hidden="true"></span>qesee</span>
+      <span>Rr. Muhamet Çami, Muharrem Fejzë · 045 922 561</span>
+      <span>© 2026 qesee</span>
+    </div>
+  </footer>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+    <div class="modal-box">
+      <button class="modal-close" id="mClose" aria-label="Mbyll">✕</button>
+      <div class="modal-media">
+        <img id="mImg" alt="">
+        <div class="mthumbs" id="mThumbs"></div>
+      </div>
+      <div class="modal-info">
+        <p class="eyebrow" id="mCat"></p>
+        <h3 id="mTitle"></h3>
+        <p class="m-price" id="mPrice"></p>
+        <p class="m-desc" id="mDesc"></p>
+        <p class="m-colors" id="mColors"></p>
+        <a class="btn primary block" href="tel:+38345922561">Thirr për porosi · 045 922 561</a>
+        <p class="m-note">Thuaj emrin e modelit dhe ngjyrën që të pëlqen.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASSISTANT -->
+  <button class="chat-fab" id="chatFab" type="button" aria-controls="chat" aria-expanded="false">
+    <span aria-hidden="true">✦</span> Asistenti
+  </button>
+  <aside class="chat" id="chat" aria-label="Asistenti qesee" hidden>
+    <header class="chat-head">
+      <span class="hex" aria-hidden="true"></span>
+      <div>
+        <strong>Asistenti qesee</strong>
+        <small>Të ndihmon të gjesh çantën</small>
+      </div>
+      <button class="chat-close" id="chatClose" type="button" aria-label="Mbyll asistentin">✕</button>
+    </header>
+    <div class="chat-log" id="chatLog" aria-live="polite"></div>
+    <div class="chat-suggest" id="chatSuggest">
+      <button type="button" data-q="Çantë shpine për fëmijë">Për fëmijë</button>
+      <button type="button" data-q="Clutch me kristale">Clutch me kristale</button>
+      <button type="button" data-q="Ku ndodheni?">Ku ndodheni?</button>
+    </div>
+    <form class="chat-form" id="chatForm" autocomplete="off">
+      <label for="chatInput" class="sr-only">Shkruaj mesazhin</label>
+      <input id="chatInput" type="text" placeholder="Shkruaj këtu…">
+      <button type="submit" aria-label="Dërgo">➤</button>
+    </form>
+  </aside>
+
+  <script src="script.js"></script>
+  <script src="assistant.js"></script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="a49011a3-7fc9-4658-adc8-bc0addae3be5" data-app-host="app.netlify.com" data-account-tier="free"></script>
